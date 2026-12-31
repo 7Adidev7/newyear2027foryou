@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#240611" />
+  <title>For You — Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #1a040c;
+      --bg-burgundy: #3b091b;
+      --bg-wine: #5a102b;
+      --velvet: #7a173b;
+      --velvet-bright: #9e234e;
+      --blush: #f2a7b8;
+      --rose-soft: #f8cbd5;
+      --gold: #f4d08c;
+      --gold-deep: #c99749;
+      --cream: #fff5ea;
+      --glass: rgba(45, 7, 21, 0.62);
+      --glass-border: rgba(244, 208, 140, 0.28);
+      --shadow-glow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-deep);
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(158, 35, 78, 0.42) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 20%, rgba(201, 151, 73, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 90%, rgba(90, 16, 43, 0.72) 0%, transparent 60%),
+        linear-gradient(165deg, #17030a 0%, #2f0716 42%, #470c22 72%, #1d040e 100%);
+      position: relative;
+      padding-bottom: calc(130px + env(safe-area-inset-bottom));
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Secret star trigger */
+    #secretStarBtn {
+      position: fixed;
+      top: calc(10px + env(safe-area-inset-top));
+      left: calc(10px + env(safe-area-inset-left));
+      z-index: 50;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: rgba(244, 208, 140, 0.36);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    #secretStarBtn:hover {
+      color: var(--gold);
+      transform: scale(1.2) rotate(18deg);
+    }
+
+    /* Hidden Sender Preview Bar */
+    #previewToolbar {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(25, 4, 12, 0.92);
+      border: 1px solid rgba(244, 208, 140, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      max-width: calc(100vw - 24px);
+    }
+
+    #previewToolbar.hidden,
+    .hidden {
+      display: none !important;
+    }
+
+    .preview-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0 4px;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(244, 208, 140, 0.38);
+      background: rgba(122, 23, 59, 0.55);
+      color: var(--cream);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:hover,
+    .pill-btn:active {
+      background: rgba(158, 35, 78, 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .page-wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: calc(44px + env(safe-area-inset-top)) 18px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      opacity: 0.92;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 7vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      text-shadow: 0 4px 28px rgba(242, 167, 184, 0.32);
+      margin-bottom: 14px;
+    }
+
+    .hero-title em {
+      color: var(--blush);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.18rem, 3.8vw, 1.55rem);
+      line-height: 1.45;
+      color: var(--rose-soft);
+      max-width: 600px;
+      margin-bottom: 30px;
+      opacity: 0.94;
+    }
+
+    /* Countdown */
+    .countdown-card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 22px 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 36px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cd-box {
+      background: rgba(25, 4, 12, 0.56);
+      border: 1px solid rgba(244, 208, 140, 0.2);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-top: 6px;
+    }
+
+    #countdownStatus {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.05rem, 3.2vw, 1.28rem);
+      color: var(--rose-soft);
+      font-style: italic;
+    }
+
+    /* Velvet Burgundy Gift Box */
+    .gift-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 12px 0 42px;
+    }
+
+    #giftFloatWrap {
+      position: relative;
+      animation: giftFloat 3.6s ease-in-out infinite;
+    }
+
+    #giftFloatWrap.gift-shake {
+      animation: giftShake 0.52s ease both;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-10px) rotate(-3deg); }
+      40% { transform: translateX(10px) rotate(3deg); }
+      60% { transform: translateX(-7px) rotate(-2deg); }
+      80% { transform: translateX(7px) rotate(2deg); }
+    }
+
+    #giftBoxTrigger {
+      position: relative;
+      width: 196px;
+      height: 176px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      outline: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65));
+    }
+
+    .gift-glow {
+      position: absolute;
+      inset: -34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 208, 140, 0.28) 0%, rgba(158, 35, 78, 0.24) 45%, transparent 72%);
+      animation: pulseGlow 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(0.92); opacity: 0.72; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .box-lid {
+      position: relative;
+      z-index: 4;
+      width: 194px;
+      height: 46px;
+      background: linear-gradient(145deg, #8f2148, #5c0f2b 58%, #3c081b);
+      border: 1px solid rgba(244, 208, 140, 0.42);
+      border-radius: 12px 12px 6px 6px;
+      box-shadow: inset 0 2px 10px rgba(255, 224, 232, 0.18), 0 8px 18px rgba(0, 0, 0, 0.42);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .box-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 26px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b88435, #f4d08c 45%, #c99749);
+    }
+
+    .box-bow {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 36px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .bow-loop {
+      width: 34px;
+      height: 30px;
+      border: 6px solid var(--gold);
+      border-radius: 50% 50% 6px 50%;
+      transform: rotate(-18deg);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .bow-loop.right {
+      border-radius: 50% 50% 50% 6px;
+      transform: rotate(18deg);
+    }
+
+    .box-body {
+      position: relative;
+      z-index: 3;
+      width: 176px;
+      height: 118px;
+      margin-top: -2px;
+      background: linear-gradient(155deg, #741537, #480c22 55%, #2a0613);
+      border: 1px solid rgba(244, 208, 140, 0.32);
+      border-radius: 6px 6px 18px 18px;
+      overflow: hidden;
+      box-shadow: inset 0 -10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .box-body::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 26px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b88435, #f4d08c 45%, #c99749);
+    }
+
+    .box-body::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 46%;
+      height: 18px;
+      background: linear-gradient(180deg, #f4d08c, #c99749);
+      opacity: 0.9;
+    }
+
+    .wax-seal {
+      position: absolute;
+      z-index: 5;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #b52d5a, #6c1130 68%, #3c0719);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    #giftPadlock {
+      position: absolute;
+      z-index: 6;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #ffe7b2, #c99749 72%, #8c6323);
+      border: 2px solid #fff3d4;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 22px rgba(244, 208, 140, 0.55);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    #giftPadlock.unlocked {
+      transform: translate(-50%, -140%) scale(1.25) rotate(24deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gift-opening .box-lid {
+      transform: translate(24px, -110px) rotate(24deg) scale(0.95);
+      opacity: 0;
+    }
+
+    .gift-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+
+    .gift-opening .box-body {
+      animation: boxRevealPulse 0.8s ease forwards;
+    }
+
+    @keyframes boxRevealPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); filter: brightness(1.3); }
+      100% { transform: scale(0.95); opacity: 0.55; }
+    }
+
+    #giftHintText {
+      margin-top: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.08rem, 3.6vw, 1.35rem);
+      color: var(--gold);
+      max-width: 440px;
+      line-height: 1.4;
+    }
+
+    /* Revealed Gift Section */
+    #revealedSection {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      animation: fadeRise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-card {
+      width: 100%;
+      max-width: 720px;
+      background:
+        radial-gradient(circle at top right, rgba(242, 167, 184, 0.14), transparent 46%),
+        linear-gradient(155deg, rgba(64, 10, 30, 0.86), rgba(33, 5, 16, 0.92));
+      border: 1px solid rgba(244, 208, 140, 0.38);
+      border-radius: 30px;
+      padding: clamp(26px, 5vw, 48px) clamp(20px, 5vw, 44px);
+      box-shadow: var(--shadow-glow), inset 0 0 60px rgba(158, 35, 78, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 208, 140, 0.36);
+      background: rgba(122, 23, 59, 0.48);
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .letter-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 5.2vw, 2.75rem);
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .letter-heading span {
+      color: var(--blush);
+      font-style: italic;
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.22rem, 3.6vw, 1.48rem);
+      line-height: 1.65;
+      color: #fbeee4;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .letter-quote {
+      border-left: 3px solid var(--gold);
+      padding: 10px 16px;
+      background: rgba(244, 208, 140, 0.08);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--gold);
+      font-size: clamp(1.18rem, 3.6vw, 1.42rem);
+    }
+
+    .letter-sig {
+      margin-top: 22px;
+      text-align: right;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.25rem, 3.8vw, 1.65rem);
+      font-style: italic;
+      color: var(--blush);
+    }
+
+    .letter-sig strong {
+      display: block;
+      font-style: normal;
+      font-size: clamp(1rem, 3vw, 1.18rem);
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    /* Section Headings */
+    .sub-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 4.6vw, 2.2rem);
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .sub-caption {
+      font-size: 13px;
+      color: var(--blush);
+      margin-bottom: 18px;
+    }
+
+    /* 3D Flip Keepsake Cards */
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 620px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flip-card {
+      perspective: 1100px;
+      min-height: 196px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 196px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      border: 1px solid rgba(244, 208, 140, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    .flip-front {
+      background: linear-gradient(155deg, rgba(105, 20, 51, 0.78), rgba(45, 7, 22, 0.88));
+    }
+
+    .flip-back {
+      background: linear-gradient(155deg, rgba(64, 10, 30, 0.94), rgba(114, 22, 55, 0.9));
+      transform: rotateY(180deg);
+      border-color: rgba(242, 167, 184, 0.5);
+    }
+
+    .flip-icon {
+      font-size: 30px;
+    }
+
+    .flip-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.24rem;
+      color: var(--gold);
+    }
+
+    .flip-tap {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      opacity: 0.82;
+    }
+
+    .flip-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      color: var(--cream);
+    }
+
+    /* Tulip Bouquet Builder */
+    .bouquet-panel {
+      width: 100%;
+      max-width: 760px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 28px 18px 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    #bouquetGarden {
+      min-height: 165px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+      padding: 16px 8px 10px;
+      border-bottom: 1px dashed rgba(244, 208, 140, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .bloomed-tulip {
+      width: 58px;
+      height: 126px;
+      transform-origin: bottom center;
+      animation: tulipBloom 0.72s cubic-bezier(0.22, 1, 0.36, 1) both, tulipSway 4.2s ease-in-out infinite 0.72s;
+    }
+
+    @keyframes tulipBloom {
+      0% { transform: scale(0.15) translateY(30px) rotate(-10deg); opacity: 0; }
+      70% { transform: scale(1.08) translateY(-4px) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes tulipSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    #bloomNote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.1rem, 3.3vw, 1.3rem);
+      font-style: italic;
+      color: var(--rose-soft);
+      min-height: 30px;
+      margin-bottom: 16px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .primary-btn {
+      border: 1px solid rgba(244, 208, 140, 0.55);
+      background: linear-gradient(135deg, #9e234e, #661230);
+      color: var(--cream);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 26px rgba(158, 35, 78, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover,
+    .primary-btn:active {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(242, 167, 184, 0.36);
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(244, 208, 140, 0.38);
+      background: rgba(33, 6, 16, 0.72);
+      color: var(--gold);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .secondary-btn:hover,
+    .secondary-btn:active {
+      transform: translateY(-2px);
+      background: rgba(90, 16, 43, 0.78);
+    }
+
+    /* Ambient Bottom Tulip Garden */
+    .tulip-border {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 118px;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      opacity: 0.46;
+      overflow: hidden;
+    }
+
+    .tulip-border svg {
+      width: 66px;
+      height: 116px;
+      flex-shrink: 0;
+      transform-origin: bottom center;
+      animation: tulipSway 5.4s ease-in-out infinite;
+    }
+
+    .tulip-border svg:nth-child(even) {
+      height: 92px;
+      animation-duration: 4.5s;
+      animation-delay: -1.4s;
+    }
+
+    /* Toast */
+    #toastEl {
+      position: fixed;
+      top: calc(68px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 100;
+      max-width: calc(100vw - 28px);
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(33, 5, 16, 0.94);
+      border: 1px solid rgba(244, 208, 140, 0.52);
+      color: var(--cream);
+      font-size: 13px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #toastEl.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating Vinyl Music Player */
+    #musicPlayer {
+      position: fixed;
+      right: calc(14px + env(safe-area-inset-right));
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 70;
+      width: 318px;
+      max-width: calc(100vw - 28px);
+      background: rgba(29, 5, 14, 0.88);
+      border: 1px solid rgba(244, 208, 140, 0.36);
+      border-radius: 22px;
+      padding: 12px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #vinylDisc {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle, #f4d08c 0%, #f4d08c 14%, #6f1434 15%, #6f1434 30%, #1c050d 31%, #300816 55%, #16030a 100%);
+      border: 1.5px solid rgba(244, 208, 140, 0.52);
+      position: relative;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    #vinylDisc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .track-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cream);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 11px;
+      color: var(--blush);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-btn-round {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 208, 140, 0.45);
+      background: linear-gradient(135deg, #9e234e, #5a102b);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    #togglePlayerExpandBtn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 208, 140, 0.28);
+      background: transparent;
+      color: var(--gold);
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+
+    #lyricSnippetLabel {
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--gold);
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #playerControlsPanel {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(244, 208, 140, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--rose-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #trackProgressFill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blush), var(--gold));
+      transition: width 0.25s linear;
+    }
+
+    .cue-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cue-btn {
+      flex: 1;
+      min-width: 106px;
+      border: 1px solid rgba(244, 208, 140, 0.28);
+      background: rgba(74, 14, 35, 0.56);
+      color: var(--rose-soft);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .cue-btn.active {
+      border-color: var(--gold);
+      background: rgba(158, 35, 78, 0.72);
+      color: var(--cream);
+    }
+
+    .vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--blush);
+    }
+
+    .vol-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+    }
+
+    #audioSourceLabel {
+      font-size: 10.5px;
+      color: rgba(248, 203, 213, 0.8);
+    }
+
+    @media (max-width: 640px) {
+      #musicPlayer {
+        left: calc(12px + env(safe-area-inset-left));
+        right: calc(12px + env(safe-area-inset-right));
+        width: auto;
+        max-width: none;
+        padding: 10px 12px;
+      }
+      .countdown-card {
+        padding: 16px 12px;
+      }
+      .cd-box {
+        padding: 12px 4px;
+      }
+      .tulip-border svg {
+        width: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Hidden Sender Preview Trigger (tap 5 times or press Shift+M) -->
+  <button id="secretStarBtn" type="button" aria-label="Decorative star">✦</button>
+
+  <div id="previewToolbar" class="hidden">
+    <span class="preview-label">Preview Mode</span>
+    <button id="test5sBtn" class="pill-btn" type="button">5s Test</button>
+    <button id="unlockNowBtn" class="pill-btn" type="button">Unlock Box Now</button>
+    <button id="resetLockBtn" class="pill-btn" type="button">Reset to 2027</button>
+  </div>
+
+  <div id="toastEl" role="status" aria-live="polite"></div>
+
+  <main class="page-wrap">
+    <p class="eyebrow">A Midnight Keepsake &bull; Burgundy &amp; Tulips</p>
+    <h1 class="hero-title">For My <em>Favorite Person</em></h1>
+    <p class="hero-subtitle">
+      I cannot hold your hand as the clock turns to 2027, so I locked the first moment of my new year right inside this box for you.
+    </p>
+
+    <!-- Live Midnight Countdown -->
+    <section class="countdown-card" aria-label="New Year 2027 Countdown">
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="cd-box">
+          <span class="cd-num" id="cdDays">00</span>
+          <span class="cd-label">Days</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="cdHours">00</span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="cdMins">00</span>
+          <span class="cd-label">Minutes</span>
+        </div>
+        <div class="cd-box">
+          <span class="cd-num" id="cdSecs">00</span>
+          <span class="cd-label">Seconds</span>
+        </div>
+      </div>
+      <p id="countdownStatus">Sealed tightly until 12:00 AM, January 1, 2027.</p>
+    </section>
+
+    <!-- Interactive Gift Box -->
+    <section class="gift-stage" aria-label="Gift Box">
+      <div id="giftFloatWrap">
+        <button id="giftBoxTrigger" type="button" aria-label="Open your New Year gift box">
+          <span class="gift-glow"></span>
+          <span class="box-lid">
+            <span class="box-bow">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+            </span>
+          </span>
+          <span class="box-body"></span>
+          <span class="wax-seal">🌷</span>
+          <span id="giftPadlock">🔒</span>
+        </button>
+      </div>
+      <p id="giftHintText">This velvet box unlocks at midnight, January 1, 2027.</p>
+    </section>
+
+    <!-- Revealed Content (shown after unwrapping) -->
+    <section id="revealedSection" class="hidden">
+      <!-- 1. Personal Letter Gift Card -->
+      <article class="letter-card">
+        <span class="letter-badge">Happy New Year 2027 &bull; Open With All My Heart</span>
+        <h2 class="letter-heading">I want to share the <span>first moment of the year</span> with you</h2>
+        <div class="letter-body">
+          <p class="letter-quote">
+            Even from miles apart, the very first second of 2027 belongs to you.
+          </p>
+          <p>
+            I know I am not always there physically for every celebration, and tonight hurts a little knowing I cannot hug you right as the clock hits twelve. Still, there is nobody else on earth I wanted to carry into this new year beside me.
+          </p>
+          <p>
+            Thank you for standing by an idiot like me in every single situation. Thank you for the patience, the quiet strength, the constant pushing for my best, and all the little things you do that make my messy days feel lighter and warmer.
+          </p>
+          <p>
+            Whenever life gets loud or heavy, you are my calm place. If I could hand you a whole garden of burgundy tulips tonight, I would—so until I can hand them to you in person, please keep this little corner of the internet made just for you.
+          </p>
+        </div>
+        <div class="letter-sig">
+          I love you endlessly...
+          <strong>From your idiot (AdiDev) 🌷</strong>
+        </div>
+      </article>
+
+      <!-- 2. Flip Keepsake Cards -->
+      <div style="width:100%;">
+        <h3 class="sub-heading">Four Little Things I Adore About You</h3>
+        <p class="sub-caption">Tap any card to flip it open.</p>
+        <div class="cards-grid">
+          <div class="flip-card" tabindex="0" role="button">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-icon">🌷</span>
+                <div class="flip-title">Patience for Your Idiot</div>
+                <span class="flip-tap">Tap to flip ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="flip-note">You forgive my clueless moments, listen when I ramble, and somehow never stop caring about me even when I make it hard.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-icon">🍷</span>
+                <div class="flip-title">Always in My Corner</div>
+                <span class="flip-tap">Tap to flip ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="flip-note">In tough situations, exams, stress, or random chaos, you are the very first person who shows up to remind me I am not alone.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-icon">💛</span>
+                <div class="flip-title">Always Pushing for My Best</div>
+                <span class="flip-tap">Tap to flip ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="flip-note">You believe in what I can become before I even believe it myself. Every step forward I take has your support behind it.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" tabindex="0" role="button">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="flip-icon">🌙</span>
+                <div class="flip-title">Making Even Distance Feel Warm</div>
+                <span class="flip-tap">Tap to flip ↻</span>
+              </div>
+              <div class="flip-face flip-back">
+                <p class="flip-note">Even when we are not in the same place for midnight, one message from you turns the whole night into home.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Interactive Tulip Bouquet Builder -->
+      <div class="bouquet-panel">
+        <h3 class="sub-heading">Bloom a Tulip for Us</h3>
+        <p class="sub-caption">Burgundy, crimson, blush &amp; champagne &bull; <span id="bouquetCount">0</span> bloomed</p>
+        <div id="bouquetGarden"></div>
+        <p id="bloomNote">Tap the button below to grow our 2027 bouquet together.</p>
+        <div class="cta-row">
+          <button id="bloomTulipBtn" class="primary-btn" type="button">Bloom a Tulip 🌷</button>
+          <button id="replayFireworksBtn" class="secondary-btn" type="button">Replay Midnight Fireworks 🎆</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ambient Tulip Border -->
+  <div class="tulip-border" aria-hidden="true" id="ambientTulips"></div>
+
+  <!-- Floating Vinyl Music Player -->
+  <aside id="musicPlayer" aria-label="Background Music Player">
+    <div class="player-top">
+      <div id="vinylDisc"></div>
+      <div class="track-meta">
+        <div class="track-title">Can't Help Falling In Love</div>
+        <div class="track-artist">Elvis Presley &bull; Royal Philharmonic</div>
+      </div>
+      <button id="musicToggleBtn" class="player-btn-round" type="button" aria-label="Play or pause music">
+        <span id="musicPlayIcon">▶</span>
+      </button>
+      <button id="togglePlayerExpandBtn" type="button" aria-label="Toggle player controls">▲</button>
+    </div>
+
+    <div id="lyricSnippetLabel">"But I can't help falling in love with you" (0:34)</div>
+
+    <div id="playerControlsPanel" class="hidden">
+      <div class="progress-row">
+        <span id="trackTimeLabel">0:34</span>
+        <div class="progress-track">
+          <div id="trackProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="cue-row">
+        <button id="cue034Btn" class="cue-btn active" type="button">0:34 &bull; "But I can't..."</button>
+        <button id="cue021Btn" class="cue-btn" type="button">0:21 &bull; "Wise men say..."</button>
+      </div>
+
+      <div class="cue-row">
+        <button id="restartCueBtn" class="pill-btn" type="button" style="flex:1;">↺ Replay Cue</button>
+        <button id="loadMp3Btn" class="pill-btn" type="button" style="flex:1;">Load MP3</button>
+        <input id="mp3FileInput" type="file" accept="audio/*" class="hidden" />
+      </div>
+
+      <div class="vol-row">
+        <span>Vol</span>
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.75" />
+      </div>
+
+      <div id="audioSourceLabel">Can’t Help Falling in Love • Elvis Presley & Royal Philharmonic Orchestra</div>
+    </div>
+    <audio id="bgAudio" preload="none" loop></audio>
+  </aside>
+
+  <script>
+    (() => {
+      // === Target Time (Jan 1, 2027 00:00:00 local device time) ===
+      const REAL_TARGET_MS = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      let targetMs = REAL_TARGET_MS;
+      let isUnlocked = false;
+      let isOpened = false;
+      let bellHasRung = false;
+
+      const teasingMessages = [
+        'Wait for 12:00 AM, my love 🌷',
+        'Only fools rush in... hold on till midnight 😌',
+        'Patience, pretty girl — your idiot timed this for midnight ✨',
+        'Almost 2027... just a little longer ❤️'
+      ];
+      let teaseIndex = 0;
+
+      const bloomLoveNotes = [
+        'One tulip for every time you smiled and made my day better.',
+        'Burgundy, just like you love — deep, warm, and unforgettable.',
+        'Thank you for being my safe place through every storm.',
+        'To late-night talks, terrible jokes, and surviving my chaos.',
+        'Distance cannot shrink what I feel for you.',
+        'For every time you pushed me to be better than yesterday.',
+        'I still cannot believe how lucky an idiot like me got.',
+        'Happy New Year 2027 — every petal here belongs to you.'
+      ];
+      let bloomedCount = 0;
+
+      // === Element References ===
+      const fxCanvas = document.getElementById('fxCanvas');
+      const ctx = fxCanvas.getContext('2d');
+      const toastEl = document.getElementById('toastEl');
+      const secretStarBtn = document.getElementById('secretStarBtn');
+      const previewToolbar = document.getElementById('previewToolbar');
+      const test5sBtn = document.getElementById('test5sBtn');
+      const unlockNowBtn = document.getElementById('unlockNowBtn');
+      const resetLockBtn = document.getElementById('resetLockBtn');
+
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+      const countdownStatus = document.getElementById('countdownStatus');
+
+      const giftFloatWrap = document.getElementById('giftFloatWrap');
+      const giftBoxTrigger = document.getElementById('giftBoxTrigger');
+      const giftPadlock = document.getElementById('giftPadlock');
+      const giftHintText = document.getElementById('giftHintText');
+      const revealedSection = document.getElementById('revealedSection');
+
+      const bloomTulipBtn = document.getElementById('bloomTulipBtn');
+      const bouquetGarden = document.getElementById('bouquetGarden');
+      const bouquetCount = document.getElementById('bouquetCount');
+      const bloomNote = document.getElementById('bloomNote');
+      const replayFireworksBtn = document.getElementById('replayFireworksBtn');
+      const ambientTulips = document.getElementById('ambientTulips');
+
+      const vinylDisc = document.getElementById('vinylDisc');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const musicPlayIcon = document.getElementById('musicPlayIcon');
+      const togglePlayerExpandBtn = document.getElementById('togglePlayerExpandBtn');
+      const playerControlsPanel = document.getElementById('playerControlsPanel');
+      const cue034Btn = document.getElementById('cue034Btn');
+      const cue021Btn = document.getElementById('cue021Btn');
+      const restartCueBtn = document.getElementById('restartCueBtn');
+      const loadMp3Btn = document.getElementById('loadMp3Btn');
+      const mp3FileInput = document.getElementById('mp3FileInput');
+      const volumeSlider = document.getElementById('volumeSlider');
+      const trackTimeLabel = document.getElementById('trackTimeLabel');
+      const trackProgressFill = document.getElementById('trackProgressFill');
+      const lyricSnippetLabel = document.getElementById('lyricSnippetLabel');
+      const audioSourceLabel = document.getElementById('audioSourceLabel');
+      const bgAudio = document.getElementById('bgAudio');
+
+      // === Helpers ===
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      function vibrateMobile(pattern) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+      }
+
+      function formatSec(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function makeTulipSVG(palette) {
+        return `
+          <svg viewBox="0 0 64 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 126 C30 96, 33 74, 32 48" stroke="#3c6e47" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M31 96 C15 92, 10 74, 16 62 C24 72, 29 82, 31 96 Z" fill="#2f5d3a"/>
+            <path d="M33 88 C49 82, 54 64, 47 54 C39 66, 35 76, 33 88 Z" fill="#3f7349"/>
+            <path d="M32 54 C20 52, 15 35, 19 20 C24 27, 29 31, 32 39 Z" fill="${palette.side}"/>
+            <path d="M32 54 C44 52, 49 35, 45 20 C40 27, 35 31, 32 39 Z" fill="${palette.side}"/>
+            <path d="M32 55 C23 51, 22 28, 32 12 C42 28, 41 51, 32 55 Z" fill="${palette.center}"/>
+            <path d="M32 52 C27 42, 28 27, 32 18 C36 27, 37 42, 32 52 Z" fill="${palette.highlight}" opacity="0.55"/>
+          </svg>
+        `;
+      }
+
+      const tulipPalettes = [
+        { side: '#5a0e29', center: '#8e2046', highlight: '#f2a7b8' },
+        { side: '#751234', center: '#b32a58', highlight: '#ffd1dc' },
+        { side: '#993b55', center: '#e08ca2', highlight: '#fff0f4' },
+        { side: '#a67432', center: '#e5be75', highlight: '#fff5dc' }
+      ];
+
+      function populateAmbientTulips() {
+        const count = window.innerWidth <= 640 ? 7 : 12;
+        ambientTulips.innerHTML = '';
+        for (let i = 0; i < count; i++) {
+          ambientTulips.insertAdjacentHTML('beforeend', makeTulipSVG(tulipPalettes[i % tulipPalettes.length]));
+        }
+      }
+      populateAmbientTulips();
+
+      // === Canvas Particles & Fireworks ===
+      let cw = window.innerWidth;
+      let ch = window.innerHeight;
+      let stars = [];
+      let petals = [];
+      let sparks = [];
+
+      function resizeCanvas() {
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxCanvas.width = Math.floor(cw * dpr);
+        fxCanvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initSceneElements();
+      }
+
+      function initSceneElements() {
+        const isMobile = cw <= 640;
+        const starCount = isMobile ? 55 : Math.min(130, Math.floor((cw * ch) / 9000));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 1.5 + 0.4,
+          alpha: Math.random(),
+          speed: Math.random() * 0.015 + 0.004,
+          dir: Math.random() > 0.5 ? 1 : -1
+        }));
+
+        const petalCount = isMobile ? 12 : 26;
+        petals = Array.from({ length: petalCount }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          size: Math.random() * 7 + 5,
+          vx: (Math.random() - 0.5) * 0.65,
+          vy: Math.random() * 0.75 + 0.35,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.025,
+          color: Math.random() > 0.45 ? 'rgba(158, 35, 78, 0.58)' : 'rgba(242, 167, 184, 0.46)'
+        }));
+      }
+
+      function explodeFirework(x, y, color, isHeart) {
+        const isMobile = cw <= 640;
+        if (isHeart) {
+          const points = isMobile ? 24 : 38;
+          for (let i = 0; i < points; i++) {
+            const t = (Math.PI * 2 * i) / points;
+            const hx = 16 * Math.pow(Math.sin(t), 3);
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            const scale = 0.2 + Math.random() * 0.05;
+            sparks.push({
+              x, y,
+              vx: hx * scale,
+              vy: hy * scale,
+              color: i % 2 === 0 ? '#f2a7b8' : '#f4d08c',
+              alpha: 1,
+              decay: Math.random() * 0.012 + 0.012,
+              size: Math.random() * 2.2 + 1.4
+            });
+          }
+        } else {
+          const count = isMobile ? 28 + Math.floor(Math.random() * 10) : 48 + Math.floor(Math.random() * 18);
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 4.4 + 1.2;
+            sparks.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              color: Math.random() > 0.28 ? (color || '#f4d08c') : '#fff2d8',
+              alpha: 1,
+              decay: Math.random() * 0.015 + 0.012,
+              size: Math.random() * 2.1 + 1.2
+            });
+          }
+        }
+      }
+
+      function spawnBurst(originX, originY, count, includeHearts) {
+        const finalCount = cw <= 640 ? Math.max(10, Math.round(count * 0.6)) : count;
+        for (let i = 0; i < finalCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.2 + 1.2;
+          sparks.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            color: includeHearts && i % 3 === 0 ? '#f2a7b8' : (i % 2 === 0 ? '#f4d08c' : '#d64572'),
+            alpha: 1,
+            decay: Math.random() * 0.018 + 0.012,
+            size: Math.random() * 2.8 + 1.6
+          });
+        }
+      }
+
+      function launchFireworkShow() {
+        const colors = ['#f4d08c', '#f2a7b8', '#d94877', '#ffe6b8'];
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            explodeFirework(
+              cw * (0.16 + Math.random() * 0.68),
+              ch * (0.14 + Math.random() * 0.38),
+              colors[i % colors.length],
+              i === 2 || i === 5
+            );
+          }, i * 380);
+        }
+      }
+
+      function animateFX() {
+        ctx.clearRect(0, 0, cw, ch);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.alpha += s.speed * s.dir;
+          if (s.alpha >= 1 || s.alpha <= 0.12) s.dir *= -1;
+          ctx.fillStyle = `rgba(255, 240, 210, ${Math.max(0.08, s.alpha)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.x += p.vx + Math.sin(p.y * 0.012) * 0.25;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          if (p.y > ch + 20) {
+            p.y = -20;
+            p.x = Math.random() * cw;
+          }
+          if (p.x < -20) p.x = cw + 20;
+          if (p.x > cw + 20) p.x = -20;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vy += 0.045;
+          sp.vx *= 0.985;
+          sp.alpha -= sp.decay;
+          if (sp.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = sp.color;
+          ctx.globalAlpha = sp.alpha;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animateFX);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        populateAmbientTulips();
+      });
+      animateFX();
+
+      // === Web Audio API Orchestral Music Engine + Local MP3 Support ===
+      let audioCtx = null;
+      let masterGain = null;
+      let reverbNode = null;
+      let synthTimer = null;
+      let isPlaying = false;
+      let activeCueSec = 34;
+      let mp3Available = false;
+      let usingMp3 = false;
+      let synthElapsedSec = 34;
+      let uiTimer = null;
+      let barStep = 0;
+
+      // Romantic F-major 6/8 slow orchestral progression (fallback when MP3 is not loaded)
+      const chordProg = [
+        { bass: 174.61, notes: [261.63, 349.23, 440.00], melody: [523.25, 440.00, 349.23] }, // F
+        { bass: 220.00, notes: [261.63, 329.63, 392.00], melody: [523.25, 392.00, 329.63] }, // Am7
+        { bass: 146.83, notes: [261.63, 349.23, 440.00], melody: [440.00, 392.00, 349.23] }, // Dm7
+        { bass: 233.08, notes: [293.66, 349.23, 466.16], melody: [466.16, 440.00, 392.00] }, // Bb
+        { bass: 174.61, notes: [261.63, 349.23, 440.00], melody: [440.00, 392.00, 349.23] }, // F
+        { bass: 130.81, notes: [261.63, 329.63, 392.00], melody: [392.00, 349.23, 329.63] }, // C
+        { bass: 233.08, notes: [293.66, 349.23, 440.00], melody: [349.23, 392.00, 440.00] }, // Bbmaj7
+        { bass: 130.81, notes: [233.08, 329.63, 392.00], melody: [392.00, 329.63, 349.23] }  // C7
+      ];
+
+      function ensureAudioCtx() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) {
+          audioCtx = new AC();
+          const comp = audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -16;
+          comp.ratio.value = 3;
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = parseFloat(volumeSlider.value) * 0.42;
+
+          // Subtle concert hall impulse response
+          const irLen = audioCtx.sampleRate * 1.8;
+          const irBuf = audioCtx.createBuffer(2, irLen, audioCtx.sampleRate);
+          for (let chIdx = 0; chIdx < 2; chIdx++) {
+            const data = irBuf.getChannelData(chIdx);
+            for (let i = 0; i < irLen; i++) {
+              data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.4);
+            }
+          }
+          reverbNode = audioCtx.createConvolver();
+          reverbNode.buffer = irBuf;
+
+          const wetGain = audioCtx.createGain();
+          wetGain.gain.value = 0.28;
+
+          masterGain.connect(comp);
+          reverbNode.connect(wetGain);
+          wetGain.connect(comp);
+          comp.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playLockedTick() {
+        try {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ac.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(110, ac.currentTime + 0.14);
+          g.gain.setValueAtTime(0.18, ac.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.15);
+          osc.connect(g);
+          g.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + 0.16);
+        } catch (e) {}
+      }
+
+      function playMidnightBells() {
+        try {
+          const ac = ensureAudioCtx();
+          if (!ac) return;
+          const bellFreqs = [523.25, 659.25, 783.99, 1046.5];
+          bellFreqs.forEach((f, idx) => {
+            const t = ac.currentTime + idx * 0.42;
+            const osc = ac.createOscillator();
+            const g = ac.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.24, t + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0008, t + 2.4);
+            osc.connect(g);
+            g.connect(masterGain);
+            g.connect(reverbNode);
+            osc.start(t);
+            osc.stop(t + 2.5);
+          });
+        } catch (e) {}
+      }
+
+      function scheduleSynthBar() {
+        const ac = ensureAudioCtx();
+        if (!ac || !isPlaying || usingMp3) return;
+        const bar = chordProg[barStep % chordProg.length];
+        barStep++;
+        const now = ac.currentTime;
+        const beat = 0.42;
+
+        // Warm string pad
+        bar.notes.forEach((freq) => {
+          const osc = ac.createOscillator();
+          const filter = ac.createBiquadFilter();
+          const g = ac.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(640, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.045, now + 0.45);
+          g.gain.linearRampToValueAtTime(0.035, now + beat * 4.8);
+          g.gain.exponentialRampToValueAtTime(0.001, now + beat * 6.0);
+          osc.connect(filter);
+          filter.connect(g);
+          g.connect(masterGain);
+          g.connect(reverbNode);
+          osc.start(now);
+          osc.stop(now + beat * 6.1);
+        });
+
+        // Soft bass
+        const bassOsc = ac.createOscillator();
+        const bassG = ac.createGain();
+        bassOsc.type = 'sine';
+        bassOsc.frequency.setValueAtTime(bar.bass, now);
+        bassG.gain.setValueAtTime(0.001, now);
+        bassG.gain.linearRampToValueAtTime(0.16, now + 0.15);
+        bassG.gain.exponentialRampToValueAtTime(0.001, now + beat * 5.8);
+        bassOsc.connect(bassG);
+        bassG.connect(masterGain);
+        bassOsc.start(now);
+        bassOsc.stop(now + beat * 6.0);
+
+        // Harp arpeggio
+        const arpNotes = [bar.notes[0], bar.notes[1], bar.notes[2], bar.notes[1], bar.notes[2], bar.notes[0]];
+        arpNotes.forEach((freq, i) => {
+          const t = now + i * beat;
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq * (i % 3 === 2 ? 2 : 1), t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.1, t + 0.025);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 1.45);
+          osc.connect(g);
+          g.connect(masterGain);
+          g.connect(reverbNode);
+          osc.start(t);
+          osc.stop(t + 1.5);
+        });
+
+        // Delicate high lead voice
+        bar.melody.forEach((freq, idx) => {
+          const t = now + idx * beat * 2;
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.12, t + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.001, t + beat * 1.95);
+          osc.connect(g);
+          g.connect(masterGain);
+          g.connect(reverbNode);
+          osc.start(t);
+          osc.stop(t + beat * 2.05);
+        });
+      }
+
+      function updatePlayerUI() {
+        musicPlayIcon.textContent = isPlaying ? '❚❚' : '▶';
+        vinylDisc.classList.toggle('playing', isPlaying);
+        if (usingMp3) {
+          const t = bgAudio.currentTime || activeCueSec;
+          const dur = bgAudio.duration || 210;
+          trackTimeLabel.textContent = formatSec(t);
+          trackProgressFill.style.width = Math.min(100, (t / dur) * 100) + '%';
+        } else {
+          trackTimeLabel.textContent = formatSec(synthElapsedSec);
+          trackProgressFill.style.width = (((synthElapsedSec - activeCueSec) % 160) / 160) * 100 + '%';
+        }
+      }
+
+      function startProgressTimer() {
+        clearInterval(uiTimer);
+        uiTimer = setInterval(() => {
+          if (!isPlaying) return;
+          if (!usingMp3) synthElapsedSec += 0.5;
+          updatePlayerUI();
+        }, 500);
+      }
+
+      function startMusic(restartFromCue) {
+        isPlaying = true;
+        if (mp3Available) {
+          usingMp3 = true;
+          clearInterval(synthTimer);
+          synthTimer = null;
+          if (restartFromCue) {
+            try { bgAudio.currentTime = activeCueSec; } catch (e) {}
+          }
+          try { bgAudio.volume = parseFloat(volumeSlider.value); } catch (e) {}
+          bgAudio.play().then(() => {
+            if (restartFromCue) {
+              try { bgAudio.currentTime = activeCueSec; } catch (e) {}
+            }
+            updatePlayerUI();
+            startProgressTimer();
+          }).catch(() => {
+            // Fallback immediately if browser blocks or MP3 fails
+            usingMp3 = false;
+            startSynth(restartFromCue);
+          });
+        } else {
+          usingMp3 = false;
+          startSynth(restartFromCue);
+        }
+      }
+
+      function startSynth(restartFromCue) {
+        ensureAudioCtx();
+        if (restartFromCue) {
+          synthElapsedSec = activeCueSec;
+          barStep = activeCueSec === 34 ? 2 : 0;
+        }
+        clearInterval(synthTimer);
+        scheduleSynthBar();
+        synthTimer = setInterval(scheduleSynthBar, 2520);
+        updatePlayerUI();
+        startProgressTimer();
+      }
+
+      function pauseMusic() {
+        isPlaying = false;
+        clearInterval(synthTimer);
+        synthTimer = null;
+        clearInterval(uiTimer);
+        try { bgAudio.pause(); } catch (e) {}
+        updatePlayerUI();
+      }
+
+      // Bundled song: keep this audio file beside index.html.
+      bgAudio.src = 'cant-help-falling-in-love.m4a';
+      bgAudio.preload = 'metadata';
+      mp3Available = true;
+      audioSourceLabel.textContent = 'Song ready: Can’t Help Falling in Love (starts at 0:34).';
+
+      musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        vibrateMobile(20);
+        if (isPlaying) pauseMusic();
+        else startMusic(false);
+      });
+
+      togglePlayerExpandBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = playerControlsPanel.classList.contains('hidden');
+        playerControlsPanel.classList.toggle('hidden', !isHidden);
+        togglePlayerExpandBtn.textContent = isHidden ? '▼' : '▲';
+      });
+
+      function setCue(sec) {
+        activeCueSec = sec;
+        cue034Btn.classList.toggle('active', sec === 34);
+        cue021Btn.classList.toggle('active', sec === 21);
+        lyricSnippetLabel.textContent = sec === 34
+          ? '"But I can\'t help falling in love with you" (0:34)'
+          : '"Wise men say..." (0:21)';
+        synthElapsedSec = sec;
+        if (isPlaying) startMusic(true);
+        else updatePlayerUI();
+      }
+
+      cue034Btn.addEventListener('click', () => setCue(34));
+      cue021Btn.addEventListener('click', () => setCue(21));
+      restartCueBtn.addEventListener('click', () => startMusic(true));
+
+      loadMp3Btn.addEventListener('click', () => mp3FileInput.click());
+      mp3FileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        bgAudio.src = URL.createObjectURL(file);
+        mp3Available = true;
+        audioSourceLabel.textContent = 'Loaded MP3: ' + file.name;
+        showToast('MP3 ready! Starting at ' + formatSec(activeCueSec) + ' 🎵');
+        startMusic(true);
+      });
+
+      volumeSlider.addEventListener('input', () => {
+        const val = parseFloat(volumeSlider.value);
+        try { bgAudio.volume = val; } catch (e) {}
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(val * 0.42, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      // === Countdown & Unlock Logic ===
+      function unlockBox(ringBells) {
+        if (isUnlocked) return;
+        isUnlocked = true;
+        giftPadlock.classList.add('unlocked');
+        countdownStatus.textContent = 'Happy New Year 2027! Your box is unlocked.';
+        giftHintText.textContent = 'Tap the velvet box to open your first moment of 2027 🌷';
+        if (ringBells && !bellHasRung) {
+          bellHasRung = true;
+          playMidnightBells();
+          vibrateMobile([60, 40, 90]);
+          launchFireworkShow();
+          showToast('12:00 AM! Happy New Year 2027! Tap your gift box 🎆');
+        }
+      }
+
+      function updateCountdown() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          cdDays.textContent = '00';
+          cdHours.textContent = '00';
+          cdMins.textContent = '00';
+          cdSecs.textContent = '00';
+          unlockBox(true);
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        cdDays.textContent = pad2(days);
+        cdHours.textContent = pad2(hours);
+        cdMins.textContent = pad2(mins);
+        cdSecs.textContent = pad2(secs);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 500);
+
+      // === Gift Box Interaction ===
+      giftBoxTrigger.addEventListener('click', () => {
+        if (isOpened) return;
+        const rect = giftBoxTrigger.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        if (!isUnlocked) {
+          giftFloatWrap.classList.remove('gift-shake');
+          void giftFloatWrap.offsetWidth;
+          giftFloatWrap.classList.add('gift-shake');
+          vibrateMobile([30, 40, 30]);
+          playLockedTick();
+          spawnBurst(cx, cy, 14, false);
+          showToast(teasingMessages[teaseIndex % teasingMessages.length]);
+          teaseIndex++;
+          return;
+        }
+
+        isOpened = true;
+        vibrateMobile([40, 30, 70]);
+        giftBoxTrigger.classList.add('gift-opening');
+        spawnBurst(cx, cy, 60, true);
+        launchFireworkShow();
+        startMusic(true);
+
+        giftHintText.textContent = 'Opened with all my love 🌷';
+        setTimeout(() => {
+          revealedSection.classList.remove('hidden');
+          revealedSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 720);
+      });
+
+      // === Flip Cards ===
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        const toggleFlip = (e) => {
+          e.stopPropagation();
+          vibrateMobile(20);
+          card.classList.toggle('flipped');
+          const rect = card.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, true);
+        };
+        card.addEventListener('click', toggleFlip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip(e);
+          }
+        });
+      });
+
+      // === Interactive Tulip Bouquet ===
+      bloomTulipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        vibrateMobile(25);
+        const palette = tulipPalettes[bloomedCount % tulipPalettes.length];
+        const wrap = document.createElement('div');
+        wrap.className = 'bloomed-tulip';
+        wrap.innerHTML = makeTulipSVG(palette);
+        bouquetGarden.appendChild(wrap);
+        bloomNote.textContent = bloomLoveNotes[bloomedCount % bloomLoveNotes.length];
+        bloomedCount++;
+        bouquetCount.textContent = String(bloomedCount);
+        const rect = bloomTulipBtn.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top, 20, true);
+      });
+
+      replayFireworksBtn.addEventListener('click', () => {
+        vibrateMobile([30, 20, 40]);
+        launchFireworkShow();
+      });
+
+      // === Hidden Sender Preview Controls ===
+      function showPreviewToolbar() {
+        previewToolbar.classList.remove('hidden');
+        showToast('Sender Preview Mode enabled');
+      }
+
+      if (new URLSearchParams(window.location.search).get('preview') === '1') {
+        previewToolbar.classList.remove('hidden');
+      }
+
+      let starTaps = [];
+      secretStarBtn.addEventListener('click', () => {
+        const now = Date.now();
+        starTaps = starTaps.filter((t) => now - t < 3000);
+        starTaps.push(now);
+        if (starTaps.length >= 5) {
+          starTaps = [];
+          showPreviewToolbar();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.shiftKey && (e.key === 'M' || e.key === 'm')) {
+          previewToolbar.classList.toggle('hidden');
+        }
+      });
+
+      test5sBtn.addEventListener('click', () => {
+        isUnlocked = false;
+        isOpened = false;
+        bellHasRung = false;
+        giftPadlock.classList.remove('unlocked');
+        giftBoxTrigger.classList.remove('gift-opening');
+        revealedSection.classList.add('hidden');
+        targetMs = Date.now() + 5500;
+        countdownStatus.textContent = 'Preview countdown: unlocking in 5 seconds...';
+        giftHintText.textContent = 'Hold on for 5 seconds...';
+        updateCountdown();
+      });
+
+      unlockNowBtn.addEventListener('click', () => {
+        targetMs = Date.now() - 1000;
+        updateCountdown();
+      });
+
+      resetLockBtn.addEventListener('click', () => {
+        targetMs = REAL_TARGET_MS;
+        isUnlocked = false;
+        isOpened = false;
+        bellHasRung = false;
+        giftPadlock.classList.remove('unlocked');
+        giftBoxTrigger.classList.remove('gift-opening');
+        revealedSection.classList.add('hidden');
+        countdownStatus.textContent = 'Sealed tightly until 12:00 AM, January 1, 2027.';
+        giftHintText.textContent = 'This velvet box unlocks at midnight, January 1, 2027.';
+        updateCountdown();
+      });
+    })();
+  </script>
+</body>
+</html>
