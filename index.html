@@ -60,62 +60,8 @@
       z-index: 1;
     }
 
-    /* Secret star trigger */
-    #secretStarBtn {
-      position: fixed;
-      top: calc(10px + env(safe-area-inset-top));
-      left: calc(10px + env(safe-area-inset-left));
-      z-index: 50;
-      width: 36px;
-      height: 36px;
-      border: none;
-      background: transparent;
-      color: rgba(244, 208, 140, 0.36);
-      font-size: 16px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-
-    #secretStarBtn:hover {
-      color: var(--gold);
-      transform: scale(1.2) rotate(18deg);
-    }
-
-    /* Hidden Sender Preview Bar */
-    #previewToolbar {
-      position: fixed;
-      top: calc(12px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(25, 4, 12, 0.92);
-      border: 1px solid rgba(244, 208, 140, 0.5);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      max-width: calc(100vw - 24px);
-    }
-
-    #previewToolbar.hidden,
     .hidden {
       display: none !important;
-    }
-
-    .preview-label {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      padding: 0 4px;
     }
 
     .pill-btn {
@@ -1012,16 +958,6 @@
 <body>
   <canvas id="fxCanvas"></canvas>
 
-  <!-- Hidden Sender Preview Trigger (tap 5 times or press Shift+M) -->
-  <button id="secretStarBtn" type="button" aria-label="Decorative star">✦</button>
-
-  <div id="previewToolbar" class="hidden">
-    <span class="preview-label">Preview Mode</span>
-    <button id="test5sBtn" class="pill-btn" type="button">5s Test</button>
-    <button id="unlockNowBtn" class="pill-btn" type="button">Unlock Box Now</button>
-    <button id="resetLockBtn" class="pill-btn" type="button">Reset to 2027</button>
-  </div>
-
   <div id="toastEl" role="status" aria-live="polite"></div>
 
   <main class="page-wrap">
@@ -1224,7 +1160,7 @@
     (() => {
       // === Target Time (Jan 1, 2027 00:00:00 local device time) ===
       const REAL_TARGET_MS = new Date(2027, 0, 1, 0, 0, 0).getTime();
-      let targetMs = REAL_TARGET_MS;
+      const targetMs = REAL_TARGET_MS;
       let isUnlocked = false;
       let isOpened = false;
       let bellHasRung = false;
@@ -1253,12 +1189,6 @@
       const fxCanvas = document.getElementById('fxCanvas');
       const ctx = fxCanvas.getContext('2d');
       const toastEl = document.getElementById('toastEl');
-      const secretStarBtn = document.getElementById('secretStarBtn');
-      const previewToolbar = document.getElementById('previewToolbar');
-      const test5sBtn = document.getElementById('test5sBtn');
-      const unlockNowBtn = document.getElementById('unlockNowBtn');
-      const resetLockBtn = document.getElementById('resetLockBtn');
-
       const cdDays = document.getElementById('cdDays');
       const cdHours = document.getElementById('cdHours');
       const cdMins = document.getElementById('cdMins');
@@ -1943,64 +1873,7 @@
         launchFireworkShow();
       });
 
-      // === Hidden Sender Preview Controls ===
-      function showPreviewToolbar() {
-        previewToolbar.classList.remove('hidden');
-        showToast('Sender Preview Mode enabled');
-      }
-
-      if (new URLSearchParams(window.location.search).get('preview') === '1') {
-        previewToolbar.classList.remove('hidden');
-      }
-
-      let starTaps = [];
-      secretStarBtn.addEventListener('click', () => {
-        const now = Date.now();
-        starTaps = starTaps.filter((t) => now - t < 3000);
-        starTaps.push(now);
-        if (starTaps.length >= 5) {
-          starTaps = [];
-          showPreviewToolbar();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.shiftKey && (e.key === 'M' || e.key === 'm')) {
-          previewToolbar.classList.toggle('hidden');
-        }
-      });
-
-      test5sBtn.addEventListener('click', () => {
-        isUnlocked = false;
-        isOpened = false;
-        bellHasRung = false;
-        giftPadlock.classList.remove('unlocked');
-        giftBoxTrigger.classList.remove('gift-opening');
-        revealedSection.classList.add('hidden');
-        targetMs = Date.now() + 5500;
-        countdownStatus.textContent = 'Preview countdown: unlocking in 5 seconds...';
-        giftHintText.textContent = 'Hold on for 5 seconds...';
-        updateCountdown();
-      });
-
-      unlockNowBtn.addEventListener('click', () => {
-        targetMs = Date.now() - 1000;
-        updateCountdown();
-      });
-
-      resetLockBtn.addEventListener('click', () => {
-        targetMs = REAL_TARGET_MS;
-        isUnlocked = false;
-        isOpened = false;
-        bellHasRung = false;
-        giftPadlock.classList.remove('unlocked');
-        giftBoxTrigger.classList.remove('gift-opening');
-        revealedSection.classList.add('hidden');
-        countdownStatus.textContent = 'Sealed tightly until 12:00 AM, January 1, 2027.';
-        giftHintText.textContent = 'This velvet box unlocks at midnight, January 1, 2027.';
-        updateCountdown();
-      });
-    })();
+      })();
   </script>
 </body>
 </html>
